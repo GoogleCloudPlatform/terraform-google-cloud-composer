@@ -15,7 +15,6 @@
 package google_composer_environment_test
 
 import (
-	"fmt"
 	"strings"
 	"testing"
 
@@ -38,7 +37,6 @@ func TestGoogleComposerEnvironment(t *testing.T) {
 
 		composerID := example.GetStringOutput("composer_environment_id")
 		composerName := example.GetStringOutput("composer_environment_name")
-		gkeCluster := example.GetStringOutput("gke_cluster")
 		dagGcsPrefix := example.GetStringOutput("dag_gcs_prefix")
 		airflowUri := example.GetStringOutput("airflow_uri")
 
@@ -48,9 +46,8 @@ func TestGoogleComposerEnvironment(t *testing.T) {
 		assert.NotEmpty(airflowUri, "Airflow URI should not be empty")
 		assert.True(strings.HasPrefix(airflowUri, "https://"), "Airflow URI should be an HTTPS URL")
 
-		compDescribe := gcloud.Run(t, "composer", "environments", "describe", envName,
-			"--location", region,
-			"--project", projectID,
+		compDescribe := gcloud.Runf(t, "composer environments describe %s --location %s --project %s",
+			envName, region, projectID,
 		)
 		// Expected format: projects/PROJECT_ID/locations/LOCATION/environments/ENV_NAME
 		compNameParts := strings.Split(compDescribe.Get("name").String(), "/")

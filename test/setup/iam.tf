@@ -17,6 +17,7 @@
 locals {
   int_required_roles = [
     "roles/composer.admin",
+    "roles/composer.worker",
     "roles/container.viewer",
     "roles/iam.serviceAccountUser",
   ]
