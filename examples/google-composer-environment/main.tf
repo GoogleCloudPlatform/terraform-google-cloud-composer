@@ -22,5 +22,5 @@ module "cloud_composer_environment" {
   region     = "us-central1"
 
   service_account = var.service_account
-  image_version   = "composer-3-airflow-2.7.3"
+  image_version   = "composer-3-airflow-3.3.1"
 }
